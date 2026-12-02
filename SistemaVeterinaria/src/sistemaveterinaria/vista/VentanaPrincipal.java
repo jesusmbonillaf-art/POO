@@ -810,7 +810,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             Cita c = citas.get(cbCitaAtencion.getSelectedIndex());
             double costo = Double.parseDouble(txtCosto.getText().trim().replace(',', '.'));
             Atencion a = new Atencion(
-                    txtCodAtencion.getText().trim(), obtenerFechaBD(dcFechaAtencion),
+                    txtCodAtencion.getText().trim(), txtDiagnostico.getText().trim(),
                     txtTratamiento.getText().trim(), costo,
                     obtenerFechaBD(dcFechaAtencion), c);
             atenDAO.insertar(a);

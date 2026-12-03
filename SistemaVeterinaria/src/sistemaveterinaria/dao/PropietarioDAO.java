@@ -76,4 +76,28 @@ public class PropietarioDAO {
             throw new VeterinariaExcepcion("Error al eliminar propietario: " + e.getMessage());
         }
     }
+    public List<Propietario> buscar(String texto) {
+        List<Propietario> lista = new ArrayList<>();
+        String sql = "SELECT dni, Nombre, Telefono, Direccion FROM Propietarios "
+                + "WHERE CAST(dni AS CHAR) LIKE ? OR Nombre LIKE ? OR Telefono LIKE ? OR Direccion LIKE ?";
+        try (Connection cn = ConexionBD.conectar();
+                PreparedStatement ps = cn.prepareStatement(sql)) {
+            String patron = "%" + texto + "%";
+            for (int i = 1; i <= 4; i++) {
+                ps.setString(i, patron);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Propietario(
+                            String.valueOf(rs.getInt("dni")),
+                            rs.getString("Nombre"),
+                            rs.getString("Telefono"),
+                            rs.getString("Direccion")));
+                }
+            }
+            return lista;
+        } catch (SQLException e) {
+            throw new VeterinariaExcepcion("Error al buscar propietarios: " + e.getMessage());
+        }
+    }
 }

@@ -1,0 +1,1 @@
+Unicamente un estudiante publico a lo largo de toda la creación del código los commits, ya que los otros compañeros se encontraban trabajando y era más rapido que uno lo subiera para tener todo integrado en un repositorio

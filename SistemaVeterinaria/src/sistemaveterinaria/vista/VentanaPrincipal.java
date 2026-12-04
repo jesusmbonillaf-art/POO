@@ -40,6 +40,28 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        
+        tblPropietarios.getTableHeader().setDefaultRenderer(
+            (tabla, valor, seleccionada, foco, fila, columna) -> {
+                javax.swing.JLabel titulo = new javax.swing.JLabel(
+                    String.valueOf(valor), javax.swing.SwingConstants.CENTER
+                );
+                titulo.setOpaque(true);
+                titulo.setBackground(new java.awt.Color(30, 41, 59));
+                titulo.setForeground(new java.awt.Color(248, 250, 252));
+                titulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 8, 6, 8));
+                return titulo;
+            }
+        );
+        tblMascota.getTableHeader().setDefaultRenderer(
+            tblPropietarios.getTableHeader().getDefaultRenderer()
+        );
+        tblCitas.getTableHeader().setDefaultRenderer(
+            tblPropietarios.getTableHeader().getDefaultRenderer()
+        );
+        tblAtenciones.getTableHeader().setDefaultRenderer(
+            tblPropietarios.getTableHeader().getDefaultRenderer()
+        );
 
         setLocationRelativeTo(null);
 
@@ -161,8 +183,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        tabPrincipal.setBackground(new java.awt.Color(15, 23, 42));
+        tabPrincipal.setForeground(new java.awt.Color(248, 250, 252));
         tabPrincipal.setToolTipText("");
 
+        pnPropietario.setBackground(new java.awt.Color(226, 232, 240));
         pnPropietario.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnPropietarioMouseClicked(evt);
@@ -178,15 +203,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jLabel2.setText("DNI:");
 
+        btnGuardarProp.setBackground(new java.awt.Color(15, 23, 42));
+        btnGuardarProp.setForeground(new java.awt.Color(248, 250, 252));
         btnGuardarProp.setText("Guardar");
         btnGuardarProp.addActionListener(this::btnGuardarPropActionPerformed);
 
+        btnLimpiarProp.setBackground(new java.awt.Color(15, 23, 42));
+        btnLimpiarProp.setForeground(new java.awt.Color(248, 250, 252));
         btnLimpiarProp.setText("Limpiar");
         btnLimpiarProp.addActionListener(this::btnLimpiarPropActionPerformed);
 
+        btnEliminarProp.setBackground(new java.awt.Color(15, 23, 42));
+        btnEliminarProp.setForeground(new java.awt.Color(220, 38, 38));
         btnEliminarProp.setText("Eliminar");
         btnEliminarProp.addActionListener(this::btnEliminarPropActionPerformed);
 
+        tblPropietarios.setForeground(new java.awt.Color(15, 23, 42));
         tblPropietarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -198,6 +230,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "DNI", "Nombre", "Teléfono", "Dirección"
             }
         ));
+        tblPropietarios.setRowHeight(28);
+        tblPropietarios.setSelectionBackground(new java.awt.Color(56, 189, 248));
+        tblPropietarios.setSelectionForeground(new java.awt.Color(15, 23, 42));
         tblPropietarios.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblPropietariosMouseClicked(evt);
@@ -205,10 +240,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblPropietarios);
 
+        btnActualizarProp.setBackground(new java.awt.Color(15, 23, 42));
+        btnActualizarProp.setForeground(new java.awt.Color(248, 250, 252));
         btnActualizarProp.setText("Actualizar");
         btnActualizarProp.setToolTipText("");
         btnActualizarProp.addActionListener(this::btnActualizarPropActionPerformed);
 
+        btnBuscarProp.setBackground(new java.awt.Color(15, 23, 42));
+        btnBuscarProp.setForeground(new java.awt.Color(248, 250, 252));
         btnBuscarProp.setText("Buscar");
         btnBuscarProp.addActionListener(this::btnBuscarPropActionPerformed);
 
@@ -241,11 +280,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btnLimpiarProp)
                         .addGap(18, 18, 18)
-                        .addComponent(btnEliminarProp)
-                        .addGap(18, 18, 18)
                         .addComponent(btnBuscarProp)
                         .addGap(18, 18, 18)
-                        .addComponent(btnActualizarProp))
+                        .addComponent(btnActualizarProp)
+                        .addGap(23, 23, 23)
+                        .addComponent(btnEliminarProp))
                     .addGroup(pnPropietarioLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 787, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -281,6 +320,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tabPrincipal.addTab("Propietario", pnPropietario);
         pnPropietario.getAccessibleContext().setAccessibleName("");
 
+        pnMascota.setBackground(new java.awt.Color(248, 250, 252));
+
         jLabel1.setText("Código:");
 
         jLabel6.setText("Especie:");
@@ -304,15 +345,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         cbSexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        btnGuardarMascota.setBackground(new java.awt.Color(15, 23, 42));
+        btnGuardarMascota.setForeground(new java.awt.Color(248, 250, 252));
         btnGuardarMascota.setText("Guardar");
         btnGuardarMascota.addActionListener(this::btnGuardarMascotaActionPerformed);
 
+        btnEliminarMascota.setBackground(new java.awt.Color(15, 23, 42));
+        btnEliminarMascota.setForeground(new java.awt.Color(220, 38, 38));
         btnEliminarMascota.setText("Eliminar");
         btnEliminarMascota.addActionListener(this::btnEliminarMascotaActionPerformed);
 
+        btnLimpiarMascota.setBackground(new java.awt.Color(15, 23, 42));
+        btnLimpiarMascota.setForeground(new java.awt.Color(248, 250, 252));
         btnLimpiarMascota.setText("Limpiar");
         btnLimpiarMascota.addActionListener(this::btnLimpiarMascotaActionPerformed);
 
+        btnActualizarMascota.setBackground(new java.awt.Color(15, 23, 42));
+        btnActualizarMascota.setForeground(new java.awt.Color(248, 250, 252));
         btnActualizarMascota.setText("Actualizar");
         btnActualizarMascota.addActionListener(this::btnActualizarMascotaActionPerformed);
 
@@ -327,8 +376,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Código", "Nombre", "Especie", "Raza", "Edad", "Sexo", "Peso", "Propietario"
             }
         ));
+        tblMascota.setRowHeight(28);
+        tblMascota.setSelectionBackground(new java.awt.Color(56, 189, 248));
+        tblMascota.setSelectionForeground(new java.awt.Color(15, 23, 42));
         jScrollPane5.setViewportView(tblMascota);
 
+        btnBuscarMascota.setBackground(new java.awt.Color(15, 23, 42));
+        btnBuscarMascota.setForeground(new java.awt.Color(248, 250, 252));
         btnBuscarMascota.setText("Buscar");
         btnBuscarMascota.addActionListener(this::btnBuscarMascotaActionPerformed);
 
@@ -336,56 +390,52 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnMascota.setLayout(pnMascotaLayout);
         pnMascotaLayout.setHorizontalGroup(
             pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnMascotaLayout.createSequentialGroup()
-                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnMascotaLayout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(txtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(pnMascotaLayout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(cbEspecie, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnMascotaLayout.createSequentialGroup()
-                                        .addComponent(jLabel1)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addGroup(pnMascotaLayout.createSequentialGroup()
-                                    .addComponent(jLabel8)
-                                    .addGap(26, 26, 26)
-                                    .addComponent(txtPeso, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING)))
-                        .addGap(49, 49, 49)
-                        .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel12)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel10)
-                            .addComponent(jLabel9)))
-                    .addGroup(pnMascotaLayout.createSequentialGroup()
-                        .addGap(49, 49, 49)
-                        .addComponent(btnGuardarMascota)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnLimpiarMascota)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnEliminarMascota)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnBuscarMascota)))
-                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnMascotaLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cbPropietario, 0, 161, Short.MAX_VALUE)
-                            .addComponent(cbSexo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtRaza)
-                            .addComponent(txtNombreMascota)))
-                    .addGroup(pnMascotaLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(btnActualizarMascota)))
-                .addContainerGap(224, Short.MAX_VALUE))
             .addComponent(jScrollPane5, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(pnMascotaLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(pnMascotaLayout.createSequentialGroup()
+                            .addComponent(jLabel7)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnMascotaLayout.createSequentialGroup()
+                            .addComponent(jLabel6)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(cbEspecie, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnMascotaLayout.createSequentialGroup()
+                            .addComponent(jLabel1)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(pnMascotaLayout.createSequentialGroup()
+                        .addComponent(jLabel8)
+                        .addGap(26, 26, 26)
+                        .addComponent(txtPeso, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(49, 49, 49)
+                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel11)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel9))
+                .addGap(141, 141, 141)
+                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cbPropietario, 0, 161, Short.MAX_VALUE)
+                    .addComponent(cbSexo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtRaza)
+                    .addComponent(txtNombreMascota))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnMascotaLayout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addComponent(btnGuardarMascota)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addComponent(btnLimpiarMascota)
+                .addGap(33, 33, 33)
+                .addComponent(btnBuscarMascota)
+                .addGap(37, 37, 37)
+                .addComponent(btnActualizarMascota)
+                .addGap(31, 31, 31)
+                .addComponent(btnEliminarMascota)
+                .addGap(243, 243, 243))
         );
         pnMascotaLayout.setVerticalGroup(
             pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -396,18 +446,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel9)
                     .addComponent(txtNombreMascota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(cbEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel10)
-                    .addComponent(txtRaza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(txtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel11)
-                    .addComponent(cbSexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel10)
+                        .addComponent(txtRaza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cbEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel11)
+                        .addComponent(cbSexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel7)
+                        .addComponent(txtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnMascotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
@@ -422,10 +475,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addComponent(btnActualizarMascota)
                     .addComponent(btnBuscarMascota))
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 437, Short.MAX_VALUE))
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 444, Short.MAX_VALUE))
         );
 
         tabPrincipal.addTab("Mascota", pnMascota);
+
+        pnCitas.setBackground(new java.awt.Color(248, 250, 252));
 
         jLabel14.setText("Código:");
 
@@ -443,16 +498,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         cbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        btnGuardarCita.setBackground(new java.awt.Color(15, 23, 42));
+        btnGuardarCita.setForeground(new java.awt.Color(248, 250, 252));
         btnGuardarCita.setText("Guardar");
         btnGuardarCita.addActionListener(this::btnGuardarCitaActionPerformed);
 
+        btnLimpiarCita.setBackground(new java.awt.Color(15, 23, 42));
+        btnLimpiarCita.setForeground(new java.awt.Color(248, 250, 252));
         btnLimpiarCita.setText("Limpiar");
         btnLimpiarCita.setToolTipText("");
         btnLimpiarCita.addActionListener(this::btnLimpiarCitaActionPerformed);
 
+        btnEliminarCita.setBackground(new java.awt.Color(15, 23, 42));
+        btnEliminarCita.setForeground(new java.awt.Color(220, 38, 38));
         btnEliminarCita.setText("Eliminar");
         btnEliminarCita.addActionListener(this::btnEliminarCitaActionPerformed);
 
+        tblCitas.setForeground(new java.awt.Color(15, 23, 42));
         tblCitas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -464,11 +526,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Código", "Fecha", "Hora", "Mascota", "Motivo", "Estado"
             }
         ));
+        tblCitas.setRowHeight(28);
         jScrollPane3.setViewportView(tblCitas);
 
+        btnActualizarCita.setBackground(new java.awt.Color(15, 23, 42));
+        btnActualizarCita.setForeground(new java.awt.Color(248, 250, 252));
         btnActualizarCita.setText("Actualizar");
         btnActualizarCita.addActionListener(this::btnActualizarCitaActionPerformed);
 
+        btnBuscarCita.setBackground(new java.awt.Color(15, 23, 42));
+        btnBuscarCita.setForeground(new java.awt.Color(248, 250, 252));
         btnBuscarCita.setText("Buscar");
         btnBuscarCita.addActionListener(this::btnBuscarCitaActionPerformed);
 
@@ -476,6 +543,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnCitas.setLayout(pnCitasLayout);
         pnCitasLayout.setHorizontalGroup(
             pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 799, Short.MAX_VALUE)
             .addGroup(pnCitasLayout.createSequentialGroup()
                 .addGap(23, 23, 23)
                 .addGroup(pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -499,11 +567,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                             .addGroup(pnCitasLayout.createSequentialGroup()
                                 .addComponent(btnLimpiarCita)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnEliminarCita)
-                                .addGap(23, 23, 23)))))
+                                .addComponent(btnGuardarCita)
+                                .addGap(13, 13, 13)))))
+                .addGap(31, 31, 31)
                 .addGroup(pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnCitasLayout.createSequentialGroup()
-                        .addGap(31, 31, 31)
                         .addGroup(pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel17)
                             .addComponent(jLabel18))
@@ -512,14 +580,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                             .addComponent(cbEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(dcFechaCita, javax.swing.GroupLayout.DEFAULT_SIZE, 171, Short.MAX_VALUE)))
                     .addGroup(pnCitasLayout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addComponent(btnGuardarCita)
-                        .addGap(18, 18, 18)
                         .addComponent(btnBuscarCita)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnActualizarCita)))
-                .addContainerGap(242, Short.MAX_VALUE))
-            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 799, Short.MAX_VALUE)
+                        .addGap(41, 41, 41)
+                        .addComponent(btnActualizarCita)
+                        .addGap(43, 43, 43)
+                        .addComponent(btnEliminarCita)))
+                .addContainerGap(172, Short.MAX_VALUE))
         );
         pnCitasLayout.setVerticalGroup(
             pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -548,15 +614,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(pnCitasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLimpiarCita)
-                    .addComponent(btnEliminarCita)
                     .addComponent(btnGuardarCita)
                     .addComponent(btnActualizarCita)
-                    .addComponent(btnBuscarCita))
+                    .addComponent(btnBuscarCita)
+                    .addComponent(btnEliminarCita))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         tabPrincipal.addTab("Citas", pnCitas);
+
+        pnAtenciones1.setBackground(new java.awt.Color(248, 250, 252));
 
         jLabel19.setText("Código: ");
 
@@ -573,12 +641,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jLabel24.setText("Costo:");
 
+        btnGuardarAtencion.setBackground(new java.awt.Color(15, 23, 42));
+        btnGuardarAtencion.setForeground(new java.awt.Color(248, 250, 252));
         btnGuardarAtencion.setText("Guardar");
         btnGuardarAtencion.addActionListener(this::btnGuardarAtencionActionPerformed);
 
+        btnLimpiarAtencion.setBackground(new java.awt.Color(15, 23, 42));
+        btnLimpiarAtencion.setForeground(new java.awt.Color(248, 250, 252));
         btnLimpiarAtencion.setText("Limpiar");
         btnLimpiarAtencion.addActionListener(this::btnLimpiarAtencionActionPerformed);
 
+        btnEliminarAtencion.setBackground(new java.awt.Color(15, 23, 42));
+        btnEliminarAtencion.setForeground(new java.awt.Color(220, 38, 38));
         btnEliminarAtencion.setText("Eliminar");
         btnEliminarAtencion.addActionListener(this::btnEliminarAtencionActionPerformed);
 
@@ -593,11 +667,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Código", "Fecha", "Cita", "Diagnóstico", "Tratamiento", "Costo"
             }
         ));
+        tblAtenciones.setRowHeight(28);
+        tblAtenciones.setSelectionBackground(new java.awt.Color(56, 189, 248));
+        tblAtenciones.setSelectionForeground(new java.awt.Color(15, 23, 42));
         jScrollPane4.setViewportView(tblAtenciones);
 
+        btnActualizarAtencion.setBackground(new java.awt.Color(15, 23, 42));
+        btnActualizarAtencion.setForeground(new java.awt.Color(248, 250, 252));
         btnActualizarAtencion.setText("Actualizar");
         btnActualizarAtencion.addActionListener(this::btnActualizarAtencionActionPerformed);
 
+        btnBuscarAtencion.setBackground(new java.awt.Color(15, 23, 42));
+        btnBuscarAtencion.setForeground(new java.awt.Color(248, 250, 252));
         btnBuscarAtencion.setText("Buscar");
         btnBuscarAtencion.addActionListener(this::btnBuscarAtencionActionPerformed);
 
@@ -605,47 +686,51 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnAtenciones1.setLayout(pnAtenciones1Layout);
         pnAtenciones1Layout.setHorizontalGroup(
             pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane4)
             .addGroup(pnAtenciones1Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel20)
-                    .addComponent(jLabel19)
-                    .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(pnAtenciones1Layout.createSequentialGroup()
-                            .addComponent(jLabel22)
-                            .addGap(18, 18, 18)
-                            .addComponent(txtTratamiento, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(pnAtenciones1Layout.createSequentialGroup()
-                            .addComponent(jLabel21)
-                            .addGap(18, 18, 18)
-                            .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(txtDiagnostico)
-                                .addComponent(txtCodAtencion)
-                                .addComponent(cbCitaAtencion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnGuardarAtencion)
-                    .addComponent(jLabel23)
-                    .addComponent(jLabel24))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnAtenciones1Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
+                        .addGap(18, 18, 18)
                         .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCosto, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(pnAtenciones1Layout.createSequentialGroup()
-                                .addComponent(btnLimpiarAtencion)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnEliminarAtencion)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnBuscarAtencion)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnActualizarAtencion)))
-                        .addContainerGap(103, Short.MAX_VALUE))
+                            .addComponent(jLabel20)
+                            .addComponent(jLabel19)
+                            .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(pnAtenciones1Layout.createSequentialGroup()
+                                    .addComponent(jLabel22)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(txtTratamiento, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(pnAtenciones1Layout.createSequentialGroup()
+                                    .addComponent(jLabel21)
+                                    .addGap(18, 18, 18)
+                                    .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(txtDiagnostico)
+                                        .addComponent(txtCodAtencion)
+                                        .addComponent(cbCitaAtencion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel23)
+                            .addComponent(jLabel24))
+                        .addGap(44, 44, 44))
+                    .addGroup(pnAtenciones1Layout.createSequentialGroup()
+                        .addGap(96, 96, 96)
+                        .addComponent(btnGuardarAtencion)
+                        .addGap(39, 39, 39)
+                        .addComponent(btnLimpiarAtencion)
+                        .addGap(56, 56, 56)))
+                .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnAtenciones1Layout.createSequentialGroup()
                         .addComponent(dcFechaAtencion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(217, 217, 217))))
-            .addComponent(jScrollPane4)
+                        .addGap(217, 217, 217))
+                    .addGroup(pnAtenciones1Layout.createSequentialGroup()
+                        .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(pnAtenciones1Layout.createSequentialGroup()
+                                .addComponent(btnBuscarAtencion)
+                                .addGap(47, 47, 47)
+                                .addComponent(btnActualizarAtencion))
+                            .addComponent(txtCosto, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(50, 50, 50)
+                        .addComponent(btnEliminarAtencion)
+                        .addContainerGap(140, Short.MAX_VALUE))))
         );
         pnAtenciones1Layout.setVerticalGroup(
             pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -679,15 +764,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel22)
-                    .addComponent(txtTratamiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTratamiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnAtenciones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardarAtencion)
                     .addComponent(btnLimpiarAtencion)
-                    .addComponent(btnEliminarAtencion)
                     .addComponent(btnBuscarAtencion)
+                    .addComponent(btnEliminarAtencion)
                     .addComponent(btnActualizarAtencion))
-                .addGap(40, 40, 40)
+                .addGap(5, 5, 5)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout pnAtencionesLayout = new javax.swing.GroupLayout(pnAtenciones);
